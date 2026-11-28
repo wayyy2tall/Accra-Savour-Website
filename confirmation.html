@@ -21,8 +21,14 @@
       </nav>
       <div class="header-actions">
         <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.6 12H2"></path><path d="M17 12v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8"></path></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="4" cy="18" r="3"></circle>
+            <circle cx="20" cy="18" r="3"></circle>
+            <path d="M2 6h20"></path>
+            <path d="M6 10l4 4l-2 8l4-4Z"></path>
+          </svg>
           <span class="cart-badge">0</span>
+          <span class="arrow">→</span>
         </a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu"><div class="line"></div></button>
       </div>
@@ -97,6 +103,7 @@
       </div>
       <p style="font-size:0.9rem;color:#C9C2B4;margin-bottom:1.5rem">We'll notify you via SMS when your order is ready for pickup or out for delivery.</p>
       <div class="order-actions">
+        <button class="btn btn--primary btn--full" id="download-receipt-btn" style="margin-bottom:0.75rem">Download Receipt</button>
         <a href="menu.html" class="btn btn--outline btn--full" id="continue-shopping">Order Again</a>
         <a href="index.html" class="btn btn--ghost btn--full">Go to Homepage</a>
       </div>

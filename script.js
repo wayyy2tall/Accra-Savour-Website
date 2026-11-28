@@ -693,6 +693,76 @@ function renderConfirmation() {
   `).join('');
 }
 
+/* ---------- Download Receipt ---------- */
+function generateReceiptText(order) {
+  const date = new Date(order.date).toLocaleString('en-GH', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+    hour: '2-digit', minute: '2-digit'
+  });
+  const orderTypeLabel = order.orderType === 'delivery' ? 'Delivery' : 'Pickup';
+  const paymentLabel = order.paymentStatus === 'paid' ? 'Card / Mobile Money (Paystack)' : 'Cash on Delivery';
+
+  let receipt = '';
+  receipt += '==========================================\n';
+  receipt += '            ACCRA SAVOUR - RECEIPT\n';
+  receipt += '==========================================\n\n';
+  receipt += 'East Legon, Accra, Ghana\n';
+  receipt += 'victoria8@accrasavour.com\n';
+  receipt += '+233242924665\n\n';
+  receipt += '------------------------------------------\n';
+  receipt += `Order ID: ${order.id}\n`;
+  receipt += `Date/Time: ${date}\n`;
+  receipt += `Order Type: ${orderTypeLabel}\n`;
+  receipt += `Payment Method: ${paymentLabel}\n`;
+  receipt += '------------------------------------------\n\n';
+  receipt += 'ITEMS ORDERED:\n';
+  receipt += '------------------------------------------\n';
+
+  order.items.forEach(item => {
+    const itemTotal = item.price * item.qty;
+    receipt += `${item.name}\n`;
+    receipt += `  ${formatPrice(item.price)} x ${item.qty} = ${formatPrice(itemTotal)}\n`;
+  });
+
+  receipt += '\n';
+  receipt += '------------------------------------------\n';
+  receipt += `Delivery Fee: ${getDeliveryFee() === 0 ? 'Free' : formatPrice(getDeliveryFee())}\n`;
+  receipt += `TOTAL: ${formatPrice(order.total)}\n`;
+  receipt += '==========================================\n';
+  receipt += 'Thank you for choosing Accra Savour!\n';
+  receipt += '==========================================\n';
+
+  return receipt;
+}
+
+function downloadReceipt(order) {
+  const receiptText = generateReceiptText(order);
+  const blob = new Blob([receiptText], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `AccraSavour_Receipt_${order.id}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Receipt downloaded successfully', 'success');
+}
+
+const downloadBtn = document.getElementById('download-receipt-btn');
+if (downloadBtn) {
+  downloadBtn.addEventListener('click', () => {
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('order');
+    const order = orderId ? JSON.parse(localStorage.getItem(STORAGE_KEY_ORDER) || 'null') : null;
+    if (order && order.id === orderId) {
+      downloadReceipt(order);
+    } else {
+      showToast('Order not found', 'error');
+    }
+  });
+}
+
 const continueBtn = document.getElementById('continue-shopping');
 if (continueBtn) {
   continueBtn.addEventListener('click', () => {
