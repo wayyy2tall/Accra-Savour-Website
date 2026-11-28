@@ -769,22 +769,6 @@ if (continueBtn) {
     window.location.href = 'menu.html';
   });
 }
-/* ---------- Mobile menu ---------- */
-function initMobileMenu() {
-  const btn = document.getElementById('mobile-menu-btn');
-  const drawer = document.getElementById('mobile-drawer');
-  const overlay = document.getElementById('drawer-overlay');
-  const closeBtn = document.getElementById('drawer-close');
-  if (!btn) return;
-  const open = () => { btn.classList.add('open'); drawer.classList.add('open'); overlay.classList.add('visible'); };
-  const close = () => { btn.classList.remove('open'); drawer.classList.remove('open'); overlay.classList.remove('visible'); };
-  btn.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  overlay.addEventListener('click', close);
-  document.querySelectorAll('.mobile-drawer a').forEach(link => {
-    link.addEventListener('click', close);
-  });
-}
 
 /* ---------- Reservation modal ---------- */
 function initReservationModal() {
@@ -833,7 +817,7 @@ function initReservationModal() {
     localStorage.setItem('accrasavour_reservation', JSON.stringify(reservation));
     form.style.display = 'none';
     success.classList.add('open');
-    showToast('Reservation confirmed', 'success');
+    showToast('Reservation confirmed for Accra Savour, East Legon, Accra, Ghana. We\'ll contact you at ' + reservation.phone + ' or ' + reservation.email + ' shortly.', 'success');
   });
 }
 
