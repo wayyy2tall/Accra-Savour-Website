@@ -211,7 +211,7 @@ function updateCartBadge() {
   const count = getCartCount();
   badges.forEach(b => {
     b.textContent = count;
-    b.style.display = count > 0 ? 'flex' : 'none';
+    b.style.display = count > 0 ? 'inline-flex' : 'none';
   });
 }
 
