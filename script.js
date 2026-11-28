@@ -42,23 +42,23 @@ function foodImage(label, emoji, w = 600, h = 450) {
 
 /* ---------- Menu data (Ghana restaurant) ---------- */
 const FOOD_IMAGES = {
-  jollof:    foodImage('Jollof Rice', '🍛'),
-  waakye:    foodImage('Waakye', '🍚'),
-  banku:     foodImage('Banku & Tilapia', '🐟'),
-  redred:    foodImage('Red Red', '🍲'),
-  groundnut: foodImage('Groundnut Soup', '🥣'),
-  light:     foodImage('Light Soup', '🍲'),
-  burgerC:   foodImage('Chicken Burger', '🍔'),
-  burgerB:   foodImage('Beef Burger', '🍔'),
-  chinchinga:foodImage('Chinchinga', '🍢'),
-  kelewele:  foodImage('Kelewele', '🍌'),
-  bofrot:    foodImage('Bofrot', '🍩'),
-  sobolo:    foodImage('Sobolo', '🍹'),
-  fanice:    foodImage('Fan Ice', '🍦'),
-  water:     foodImage('Water', '💧'),
-  platter:   foodImage('Jollof Rice Platter', '🍛'),
-  bankuTila: foodImage('Banku & Tilapia', '🐟'),
-  kitchen:   foodImage('Accra Kitchen', '👨‍🍳')
+  jollof:    './images/Jollof.avif',
+  waakye:    './images/Waakye.webp',
+  banku:     './images/Grilled_tilapia_with_banku.jpg',
+  redred:    './images/red red.jpg',
+  groundnut: './images/Groundnut soup.jpg',
+  light:     './images/light soup.jpg',
+  burgerC:   './images/crispy chicken burger.jpg',
+  burgerB:   './images/classic beef burger.jpg',
+  chinchinga:'./images/chinchinga.jpg',
+  kelewele:  './images/kelewele.jpg',
+  bofrot:    './images/bofrot.jpg',
+  sobolo:    './images/sobolo.jpg',
+  fanice:    './images/fan ice.jpg',
+  water:     './images/water.jpg',
+  platter:   './images/Jollof.avif',
+  bankuTila: './images/Grilled_tilapia_with_banku.jpg',
+  kitchen:   './images/Jollof.avif'
 };
 
 const MENU_ITEMS = [
