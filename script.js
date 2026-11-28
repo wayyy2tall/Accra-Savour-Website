@@ -260,11 +260,27 @@ function initAddToCartButtons() {
 function renderMenu(filterKey = 'all') {
   const grid = document.getElementById('menu-grid');
   if (!grid) return;
+
+  // Clear existing content
+  grid.innerHTML = '';
+
   const filtered = filterKey === 'all'
     ? MENU_ITEMS
     : MENU_ITEMS.filter(i => i.category === filterKey);
-  grid.innerHTML = filtered.map(renderMenuCard).join('');
+
+  filtered.forEach(item => {
+    const card = renderMenuCard(item);
+    grid.insertAdjacentHTML('beforeend', card);
+  });
+
   initAddToCartButtons();
+}
+
+// Ensure menu renders immediately if script loads late
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => renderMenu('all'));
+} else {
+  renderMenu('all');
 }
 
 function initFilterTabs() {
@@ -843,4 +859,8 @@ function initApp() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', initApp);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
