@@ -707,8 +707,8 @@ function generateReceiptText(order) {
   receipt += '            ACCRA SAVOUR - RECEIPT\n';
   receipt += '==========================================\n\n';
   receipt += 'East Legon, Accra, Ghana\n';
-  receipt += 'victoria8@accrasavour.com\n';
-  receipt += '+233242924665\n\n';
+  receipt += 'Victoria\n';
+  receipt += '0242924665\n\n';
   receipt += '------------------------------------------\n';
   receipt += `Order ID: ${order.id}\n`;
   receipt += `Date/Time: ${date}\n`;
