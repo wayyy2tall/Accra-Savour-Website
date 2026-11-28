@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accra Savour | Authentic Ghanaian Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">Accra<span style="background:var(--terracotta);color:#fff;padding:0.15rem 0.45rem;border-radius:3px;font-weight:700">Savour</span></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="#" data-open-modal>Reserve a Table</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="4" cy="18" r="3"></circle>
+            <circle cx="20" cy="18" r="3"></circle>
+            <path d="M2 6h20"></path>
+            <path d="M6 10l4 4l-2 8l4-4Z"></path>
+          </svg>
+          <span class="cart-label">CART <span class="cart-badge">0</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu"><div class="line"></div></button>
+      </div>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Now Serving · East Legon, Accra</span>
+        <h1 style="max-width: 100%; overflow-wrap: anywhere;">Authentic flavours,<br>served with warmth.</h1>
+        <p>From steaming jollof to crispy kelewele and rich groundnut soup — taste the best of Ghanaian hospitality, online.</p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn btn--primary">View Menu</a>
+          <a href="#" class="btn btn--outline" data-open-modal>Reserve a Table</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22700%22%20height%3D%22600%22%20viewBox%3D%220%200%20700%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23B85042%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238E3E32%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22700%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22250%22%20r%3D%22150%22%20fill%3D%22rgba(255,255,255,0.14)%22%2F%3E%3Ctext%20x%3D%22350%22%20y%3D%22320%22%20font-size%3D%22160%22%20text-anchor%3D%22middle%22%3E🍛%3C%2Ftext%3E%3Ctext%20x%3D%22350%22%20y%3D%22530%22%20font-size%3D%2240%22%20fill%3D%22%23F7F4EF%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EJollof%20Rice%20Platter%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Jollof rice platter">
+      </div>
+    </div>
+  </section>
+  <section class="featured">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-kicker">Featured</span>
+        <h2 class="section-title">Today’s Favourites</h2>
+        <p class="section-desc">Our most-loved dishes, ready for delivery or pickup across Accra.</p>
+      </div>
+      <div class="featured-grid" id="featured-grid"></div>
+    </div>
+  </section>
+  <section class="cta-strip">
+    <div class="container cta-grid">
+      <div class="cta-content">
+        <h2>Craving something?</h2>
+        <p>Order online and we’ll bring it to your doorstep, hot and fresh.</p>
+        <a href="menu.html" class="btn btn--outline btn--full">Order Now</a>
+      </div>
+      <div class="cta-image">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22400%22%20viewBox%3D%220%200%20500%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231C1B19%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232A2622%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22500%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22250%22%20y%3D%22220%22%20font-size%3D%2290%22%20text-anchor%3D%22middle%22%3E🐟%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22320%22%20font-size%3D%2228%22%20fill%3D%22%23F7F4EF%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EBanku%20%26%20Tilapia%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Banku and grilled tilapia">
+      </div>
+    </div>
+  </section>
+  <section class="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2>Made in Accra,<br>served with love.</h2>
+        <p>Accra Savour brings together the recipes we grew up with — smoky waakye, tangy shito, juicy chinchinga — prepared fresh daily and delivered straight to you.</p>
+        <div class="about-stats">
+          <div><div class="stat-number">10+</div><div class="stat-label">Years of flavour</div></div>
+          <div><div class="stat-number">500k+</div><div class="stat-label">Meals served</div></div>
+          <div><div class="stat-number">4.9</div><div class="stat-label">Customer rating</div></div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22700%22%20height%3D%22600%22%20viewBox%3D%220%200%20700%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F5E6D3%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E8D5C4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22700%22%20height%3D%22600%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22280%22%20r%3D%22140%22%20fill%3D%22rgba(184,80,66,0.1)%22%2F%3E%3Ctext%20x%3D%22350%22%20y%3D%22320%22%20font-size%3D%22140%22%20text-anchor%3D%22middle%22%3E👩🏾‍🍳%3C%2Ftext%3E%3Ctext%20x%3D%22350%22%20y%3D%22520%22%20font-size%3D%2240%22%20fill%3D%22%231C1B19%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20font-weight%3D%22700%22%3EOur%20Kitchen%20Team%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Kitchen team">
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Accra<span style="background:var(--terracotta);color:#fff;padding:0.15rem 0.45rem;border-radius:3px;font-weight:700">Savour</span></a>
+          <p>Authentic Ghanaian cuisine delivered hot to your doorstep in Accra and beyond.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="#" data-open-modal>Reserve a Table</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>East Legon, Accra, Ghana</li>
+            <li>Victoria</li>
+            <li>0242924665</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li>Mon – Thu: 11:00 AM – 10:00 PM</li>
+            <li>Fri – Sat: 11:00 AM – 11:00 PM</li>
+            <li>Sunday: 12:00 PM – 9:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Accra Savour. Built for Information Systems class project.</p>
+        <p style="font-size:0.75rem;opacity:0.5">Paystack integration in test mode — for testing only.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Reservation modal -->
+  <div class="modal-overlay" id="reservation-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Reserve a Table</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="reservation-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="res-name" required placeholder="Ama Mensah">
+            <span class="error-msg" id="res-name-error">Please enter your name</span>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="res-phone" required placeholder="+233 50 123 4567">
+            <span class="error-msg" id="res-phone-error">Please enter your phone number</span>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="res-email" placeholder="ama@example.com">
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="res-date" required>
+            <span class="error-msg">Please select a date</span>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" name="res-time" required>
+            <span class="error-msg">Please select a time</span>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select name="res-guests" required>
+              <option value="">Select guests</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+            </select>
+            <span class="error-msg">Please select number of guests</span>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn--primary btn--full" form="reservation-form">Reserve Table</button>
+      </div>
+      <div class="reservation-success" id="reservation-success">
+        <div class="check">✓</div>
+        <h3>Reservation Confirmed</h3>
+        <p>We’ve received your booking. We’ll confirm via SMS shortly.</p>
+        <button class="btn btn--outline btn--full" id="modal-close-done">Done</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
