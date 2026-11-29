@@ -1,0 +1,72 @@
+[33mcommit 0ba93b88e83eb261d11ab6b6c8d7c1ce56dad254[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Accra Savour <user@example.com>
+Date:   Sun Nov 29 17:26:49 2026 +0000
+
+    Fix reservation modal, header/cart alignment, and init sequence
+
+ .agents/skills/web-design-guidelines/SKILL.md      |  51 [32m++++++[m
+ .../web-design-guidelines/references/command.md    | 191 [32m+++++++++++++++++++++[m
+ .../console-2026-11-29T16-48-43-198Z.log           |   7 [32m+[m
+ .../console-2026-11-29T16-51-24-162Z.log           |   3 [32m+[m
+ .../console-2026-11-29T16-57-22-538Z.log           |   2 [32m+[m
+ .../console-2026-11-29T16-57-44-860Z.log           |   6 [32m+[m
+ .../console-2026-11-29T17-02-43-639Z.log           |   5 [32m+[m
+ .../console-2026-11-29T17-19-05-702Z.log           |   4 [32m+[m
+ .../console-2026-11-29T17-23-34-161Z.log           |   2 [32m+[m
+ .../console-2026-11-29T17-24-53-972Z.log           |   2 [32m+[m
+ .playwright-mcp/page-2026-11-29T16-48-48-671Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T16-51-25-589Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T16-55-39-877Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T16-57-23-610Z.yml  | 109 [32m++++++++++++[m
+ .playwright-mcp/page-2026-11-29T16-57-45-466Z.yml  |  62 [32m+++++++[m
+ .playwright-mcp/page-2026-11-29T17-02-45-181Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T17-05-18-566Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T17-08-03-373Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T17-09-57-522Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T17-15-45-627Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T17-19-06-455Z.yml  |  62 [32m+++++++[m
+ .playwright-mcp/page-2026-11-29T17-23-34-687Z.yml  |  92 [32m++++++++++[m
+ .playwright-mcp/page-2026-11-29T17-24-54-716Z.yml  |  92 [32m++++++++++[m
+ script.js                                          |  36 [32m++++[m
+ skills-lock.json                                   |  12 [32m++[m
+ styles.css                                         |  12 [32m++[m
+ 26 files changed, 1486 insertions(+)
+
+[33mcommit af77b9c5822e421704fbb5b70a31f77b44dbfa5c[m[33m ([m[1;31morigin/main[m[33m)[m
+Author: Accra Savour <user@example.com>
+Date:   Sat Nov 28 17:58:11 2026 +0000
+
+    Integrate dish photos into Accra Savour website
+
+ Info systems website.code-workspace   |  11 [32m+++++++++++[m
+ images/Grilled_tilapia_with_banku.jpg | Bin [31m0[m -> [32m731179[m bytes
+ images/Groundnut soup.jpg             | Bin [31m0[m -> [32m41837[m bytes
+ images/Jollof.avif                    | Bin [31m0[m -> [32m81035[m bytes
+ images/Waakye.webp                    | Bin [31m0[m -> [32m293244[m bytes
+ images/bofrot.jpg                     | Bin [31m0[m -> [32m40231[m bytes
+ images/chinchinga.jpg                 | Bin [31m0[m -> [32m45740[m bytes
+ images/classic beef burger.jpg        | Bin [31m0[m -> [32m35918[m bytes
+ images/crispy chicken burger.jpg      | Bin [31m0[m -> [32m40893[m bytes
+ images/fan ice.jpg                    | Bin [31m0[m -> [32m9689[m bytes
+ images/kelewele.jpg                   | Bin [31m0[m -> [32m47923[m bytes
+ images/light soup.jpg                 | Bin [31m0[m -> [32m29641[m bytes
+ images/red red.jpg                    | Bin [31m0[m -> [32m79421[m bytes
+ images/sobolo.jpg                     | Bin [31m0[m -> [32m28626[m bytes
+ images/water.jpg                      | Bin [31m0[m -> [32m34270[m bytes
+ index.html                            |   6 [32m+++[m[31m---[m
+ menu.html                             |   4 [32m++[m[31m--[m
+ script.js                             |  34 [32m+++++++++++++++++[m[31m-----------------[m
+ 18 files changed, 33 insertions(+), 22 deletions(-)
+
+[33mcommit 95bef816261e88062d359131dd08f8feed666531[m
+Author: Accra Savour <user@example.com>
+Date:   Sat Nov 28 16:59:06 2026 +0000
+
+    Update website
+
+ cart.html         |  1 [32m+[m
+ checkout.html     |  1 [32m+[m
+ confirmation.html |  1 [32m+[m
+ index.html        |  1 [32m+[m
+ script.js         | 24 [32m++++++++++++++++++++++[m[31m--[m
+ 5 files changed, 26 insertions(+), 2 deletions(-)
