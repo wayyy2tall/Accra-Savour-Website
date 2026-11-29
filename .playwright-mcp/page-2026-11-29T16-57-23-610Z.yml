@@ -1,0 +1,109 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "Accra Savour" [ref=f1e4] [cursor=pointer]:
+        - /url: index.html
+        - text: Accra
+        - generic [ref=f1e5]: Savour
+      - generic [ref=f1e6]:
+        - link "Shopping cart" [ref=f1e7] [cursor=pointer]:
+          - /url: cart.html
+          - generic [ref=f1e12]: CART
+          - generic [ref=f1e13]: →
+        - button "Open menu" [ref=f1e14] [cursor=pointer]
+  - generic [ref=f1e17]:
+    - heading "Checkout" [level=1] [ref=f1e18]
+    - paragraph [ref=f1e19]: Complete your order details below.
+  - generic [ref=f1e20]:
+    - generic [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - heading "1 Customer Details" [level=3] [ref=f1e23]:
+          - generic [ref=f1e24]: "1"
+          - text: Customer Details
+        - generic [ref=f1e25]:
+          - generic [ref=f1e26]: Full Name
+          - textbox "Ama Mensah" [ref=f1e27]
+        - generic [ref=f1e28]:
+          - generic [ref=f1e29]: Phone Number
+          - textbox "+233 50 123 4567" [ref=f1e30]
+        - generic [ref=f1e31]:
+          - generic [ref=f1e32]: Email
+          - textbox "ama@example.com" [ref=f1e33]
+      - generic [ref=f1e34]:
+        - heading "2 Delivery or Pickup" [level=3] [ref=f1e35]:
+          - generic [ref=f1e36]: "2"
+          - text: Delivery or Pickup
+        - generic [ref=f1e37]:
+          - generic [ref=f1e38] [cursor=pointer]:
+            - radio "Pickup" [checked]
+            - generic [ref=f1e40]: Pickup
+          - generic [ref=f1e41] [cursor=pointer]:
+            - radio "Delivery"
+            - generic [ref=f1e43]: Delivery
+        - generic:
+          - generic [ref=f1e44]: Tell us where to deliver.
+          - generic [ref=f1e45]:
+            - generic [ref=f1e46]: Location / Area
+            - textbox "East Legon, Accra" [ref=f1e47]
+          - generic [ref=f1e48]:
+            - generic [ref=f1e49]: Landmark (optional)
+            - textbox "Near Total filling station" [ref=f1e50]
+          - generic [ref=f1e51]:
+            - generic [ref=f1e52]: Additional Notes (optional)
+            - textbox "Leave at reception / Call on arrival" [ref=f1e53]
+      - generic [ref=f1e54]:
+        - heading "3 Payment Method" [level=3] [ref=f1e55]:
+          - generic [ref=f1e56]: "3"
+          - text: Payment Method
+        - generic [ref=f1e57]:
+          - generic [ref=f1e58] [cursor=pointer]:
+            - radio "Pay with Card / Mobile Money (Paystack)" [checked]
+            - generic [ref=f1e60]: Pay with Card / Mobile Money (Paystack)
+          - generic [ref=f1e61]: Test mode active · Use card 4084 0840 8604 6795, any future expiry, any CVV, PIN 3310
+          - generic [ref=f1e63] [cursor=pointer]:
+            - radio "Cash on Delivery"
+            - generic [ref=f1e65]: Cash on Delivery
+      - generic [ref=f1e66]: By placing this order you agree to our terms. Your card will only be charged after successful payment authorisation.
+      - button "Place Order" [ref=f1e68] [cursor=pointer]
+    - complementary [ref=f1e70]:
+      - heading "Order Summary" [level=3] [ref=f1e71]
+      - generic [ref=f1e72]:
+        - generic [ref=f1e73]: Total
+        - generic [ref=f1e74]: ₵ 0.00
+  - contentinfo [ref=f1e75]:
+    - generic [ref=f1e76]:
+      - generic [ref=f1e77]:
+        - generic [ref=f1e78]:
+          - link "Accra Savour" [ref=f1e79] [cursor=pointer]:
+            - /url: index.html
+            - text: Accra
+            - generic [ref=f1e80]: Savour
+          - paragraph [ref=f1e81]: Authentic Ghanaian cuisine delivered hot to your doorstep in Accra and beyond.
+        - generic [ref=f1e82]:
+          - heading "Quick Links" [level=4] [ref=f1e83]
+          - list [ref=f1e84]:
+            - listitem [ref=f1e85]:
+              - link "Home" [ref=f1e86] [cursor=pointer]:
+                - /url: index.html
+            - listitem [ref=f1e87]:
+              - link "Menu" [ref=f1e88] [cursor=pointer]:
+                - /url: menu.html
+            - listitem [ref=f1e89]:
+              - link "Cart" [ref=f1e90] [cursor=pointer]:
+                - /url: cart.html
+        - generic [ref=f1e91]:
+          - heading "Contact" [level=4] [ref=f1e92]
+          - list [ref=f1e93]:
+            - listitem [ref=f1e94]: East Legon, Accra, Ghana
+            - listitem [ref=f1e95]: Victoria
+            - listitem [ref=f1e96]: "0242924665"
+            - listitem [ref=f1e97]: eric.asomani@accrasavour.com
+        - generic [ref=f1e98]:
+          - heading "Hours" [level=4] [ref=f1e99]
+          - list [ref=f1e100]:
+            - listitem [ref=f1e101]: "Mon – Thu: 11:00 AM – 10:00 PM"
+            - listitem [ref=f1e102]: "Fri – Sat: 11:00 AM – 11:00 PM"
+            - listitem [ref=f1e103]: "Sunday: 12:00 PM – 9:00 PM"
+      - generic [ref=f1e104]:
+        - paragraph [ref=f1e105]: © 2026 Accra Savour. Built for Information Systems class project.
+        - paragraph [ref=f1e106]: Paystack integration in test mode — for testing only.

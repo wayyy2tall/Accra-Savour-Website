@@ -786,6 +786,42 @@ if (continueBtn) {
   });
 }
 
+/* ---------- Mobile menu ---------- */
+function initMobileMenu() {
+  const btn = document.getElementById('mobile-menu-btn');
+  const nav = document.getElementById('main-nav');
+  if (!btn || !nav) return;
+
+  const toggle = () => {
+    const isOpen = btn.classList.toggle('open');
+    nav.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen);
+    btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  };
+
+  btn.addEventListener('click', toggle);
+
+  // Close menu when clicking a link (for single-page nav or page change)
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      btn.classList.remove('open');
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      btn.classList.remove('open');
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    }
+  });
+}
+
 /* ---------- Reservation modal ---------- */
 function initReservationModal() {
   const openers = document.querySelectorAll('[data-open-modal]');

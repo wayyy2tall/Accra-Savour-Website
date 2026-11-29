@@ -1,0 +1,92 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "Accra Savour" [ref=f4e4] [cursor=pointer]:
+        - /url: index.html
+        - text: Accra
+        - generic [ref=f4e5]: Savour
+      - generic [ref=f4e6]:
+        - link "Shopping cart" [ref=f4e7] [cursor=pointer]:
+          - /url: cart.html
+          - generic [ref=f4e12]: CART
+          - generic [ref=f4e13]: →
+        - button "Open menu" [ref=f4e14] [cursor=pointer]
+  - generic [ref=f4e17]:
+    - generic [ref=f4e18]:
+      - generic [ref=f4e19]: Now Serving · East Legon, Accra
+      - heading "Authentic flavours, served with warmth." [level=1] [ref=f4e20]: Authentic flavours,served with warmth.
+      - paragraph [ref=f4e21]: From steaming jollof to crispy kelewele and rich groundnut soup — taste the best of Ghanaian hospitality, online.
+      - generic [ref=f4e22]:
+        - link "View Menu" [ref=f4e23] [cursor=pointer]:
+          - /url: menu.html
+        - link "Reserve a Table" [ref=f4e24] [cursor=pointer]:
+          - /url: "#"
+    - img "Jollof rice platter with grilled chicken" [ref=f4e26]
+  - generic [ref=f4e29]:
+    - generic [ref=f4e30]: Featured
+    - heading "Today’s Favourites" [level=2] [ref=f4e31]
+    - paragraph [ref=f4e32]: Our most-loved dishes, ready for delivery or pickup across Accra.
+  - generic [ref=f4e34]:
+    - generic [ref=f4e35]:
+      - heading "Craving something?" [level=2] [ref=f4e36]
+      - paragraph [ref=f4e37]: Order online and we’ll bring it to your doorstep, hot and fresh.
+      - link "Order Now" [ref=f4e38] [cursor=pointer]:
+        - /url: menu.html
+    - img "Banku and grilled tilapia" [ref=f4e40]
+  - generic [ref=f4e42]:
+    - generic [ref=f4e43]:
+      - heading "Made in Accra, served with love." [level=2] [ref=f4e44]: Made in Accra,served with love.
+      - paragraph [ref=f4e45]: Accra Savour brings together the recipes we grew up with — smoky waakye, tangy shito, juicy chinchinga — prepared fresh daily and delivered straight to you.
+      - generic [ref=f4e46]:
+        - generic [ref=f4e47]:
+          - generic [ref=f4e48]: 10+
+          - generic [ref=f4e49]: Years of flavour
+        - generic [ref=f4e50]:
+          - generic [ref=f4e51]: 500k+
+          - generic [ref=f4e52]: Meals served
+        - generic [ref=f4e53]:
+          - generic [ref=f4e54]: "4.9"
+          - generic [ref=f4e55]: Customer rating
+    - generic [ref=f4e56]:
+      - text: Accra · East Legon
+      - img "Accra Savour kitchen team" [ref=f4e57]
+  - contentinfo [ref=f4e58]:
+    - generic [ref=f4e59]:
+      - generic [ref=f4e60]:
+        - generic [ref=f4e61]:
+          - link "Accra Savour" [ref=f4e62] [cursor=pointer]:
+            - /url: index.html
+            - text: Accra
+            - generic [ref=f4e63]: Savour
+          - paragraph [ref=f4e64]: Authentic Ghanaian cuisine delivered hot to your doorstep in Accra and beyond.
+        - generic [ref=f4e65]:
+          - heading "Quick Links" [level=4] [ref=f4e66]
+          - list [ref=f4e67]:
+            - listitem [ref=f4e68]:
+              - link "Home" [ref=f4e69] [cursor=pointer]:
+                - /url: index.html
+            - listitem [ref=f4e70]:
+              - link "Menu" [ref=f4e71] [cursor=pointer]:
+                - /url: menu.html
+            - listitem [ref=f4e72]:
+              - link "Cart" [ref=f4e73] [cursor=pointer]:
+                - /url: cart.html
+            - listitem [ref=f4e74]:
+              - link "Reserve a Table" [ref=f4e75] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=f4e76]:
+          - heading "Contact" [level=4] [ref=f4e77]
+          - list [ref=f4e78]:
+            - listitem [ref=f4e79]: East Legon, Accra, Ghana
+            - listitem [ref=f4e80]: Victoria
+            - listitem [ref=f4e81]: "0242924665"
+            - listitem [ref=f4e82]: eric.asomani@accrasavour.com
+        - generic [ref=f4e83]:
+          - heading "Hours" [level=4] [ref=f4e84]
+          - list [ref=f4e85]:
+            - listitem [ref=f4e86]: "Mon – Thu: 11:00 AM – 10:00 PM"
+            - listitem [ref=f4e87]: "Fri – Sat: 11:00 AM – 11:00 PM"
+            - listitem [ref=f4e88]: "Sunday: 12:00 PM – 9:00 PM"
+      - generic [ref=f4e89]:
+        - paragraph [ref=f4e90]: © 2026 Accra Savour. Built for Information Systems class project.
+        - paragraph [ref=f4e91]: Paystack integration in test mode — for testing only.

@@ -1,0 +1,7 @@
+[    3484ms] ReferenceError: initMobileMenu is not defined
+    at HTMLDocument.initApp (http://localhost:8123/script.js:844:3)
+[    5508ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8123/favicon.ico:1
+[    8142ms] ReferenceError: initMobileMenu is not defined
+    at HTMLDocument.initApp (http://localhost:8123/script.js:844:3)
+[   11348ms] ReferenceError: initMobileMenu is not defined
+    at HTMLDocument.initApp (http://localhost:8123/script.js:844:3)

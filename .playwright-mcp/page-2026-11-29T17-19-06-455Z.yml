@@ -1,0 +1,62 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - link "Accra Savour" [ref=f2e4] [cursor=pointer]:
+        - /url: index.html
+        - text: Accra
+        - generic [ref=f2e5]: Savour
+      - generic [ref=f2e6]:
+        - link "Shopping cart" [ref=f2e7] [cursor=pointer]:
+          - /url: cart.html
+          - generic [ref=f2e12]: CART
+          - generic [ref=f2e13]: →
+        - button "Open menu" [ref=f2e14] [cursor=pointer]
+  - generic [ref=f2e17]:
+    - heading "Your Cart" [level=1] [ref=f2e18]
+    - paragraph [ref=f2e19]: Review your order before checkout.
+  - complementary [ref=f2e22]:
+    - heading "Order Summary" [level=2] [ref=f2e23]
+    - paragraph [ref=f2e25]: Your cart is empty.
+    - paragraph [ref=f2e27]: No items yet.
+    - generic [ref=f2e28]:
+      - generic [ref=f2e29]: Subtotal
+      - generic [ref=f2e30]: ₵ 0.00
+    - generic [ref=f2e31]:
+      - generic [ref=f2e32]: Total
+      - generic [ref=f2e33]: ₵ 0.00
+    - button "Proceed to Checkout" [disabled] [ref=f2e35]
+  - contentinfo [ref=f2e36]:
+    - generic [ref=f2e37]:
+      - generic [ref=f2e38]:
+        - generic [ref=f2e39]:
+          - link "Accra Savour" [ref=f2e40] [cursor=pointer]:
+            - /url: index.html
+            - text: Accra
+            - generic [ref=f2e41]: Savour
+          - paragraph [ref=f2e42]: Authentic Ghanaian cuisine delivered hot to your doorstep in Accra and beyond.
+        - generic [ref=f2e43]:
+          - heading "Quick Links" [level=4] [ref=f2e44]
+          - list [ref=f2e45]:
+            - listitem [ref=f2e46]:
+              - link "Home" [ref=f2e47] [cursor=pointer]:
+                - /url: index.html
+            - listitem [ref=f2e48]:
+              - link "Menu" [ref=f2e49] [cursor=pointer]:
+                - /url: menu.html
+            - listitem [ref=f2e50]:
+              - link "Reserve a Table" [ref=f2e51] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=f2e52]:
+          - heading "Contact" [level=4] [ref=f2e53]
+          - list [ref=f2e54]:
+            - listitem [ref=f2e55]: East Legon, Accra, Ghana
+            - listitem [ref=f2e56]: Victoria
+            - listitem [ref=f2e57]: "0242924665"
+            - listitem [ref=f2e58]: eric.asomani@accrasavour.com
+        - generic [ref=f2e59]:
+          - heading "Hours" [level=4] [ref=f2e60]
+          - list [ref=f2e61]:
+            - listitem [ref=f2e62]: "Mon – Thu: 11:00 AM – 10:00 PM"
+            - listitem [ref=f2e63]: "Fri – Sat: 11:00 AM – 11:00 PM"
+            - listitem [ref=f2e64]: "Sunday: 12:00 PM – 9:00 PM"
+      - paragraph [ref=f2e66]: © 2026 Accra Savour. Built for Information Systems class project.

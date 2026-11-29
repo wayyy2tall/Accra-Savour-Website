@@ -1,0 +1,2 @@
+[     222ms] ReferenceError: initMobileMenu is not defined
+    at HTMLDocument.initApp (http://localhost:8123/script.js:844:3)
