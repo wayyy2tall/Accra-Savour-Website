@@ -9,7 +9,7 @@ const CURRENCY_SYMBOL = '₵';
 
 // Paystack test public key — replace with your live key in production.
 // Test cards: 4084 0840 8604 6795 (any future expiry, any CVV, PIN 3310)
-const PAYSTACK_PUBLIC_KEY = 'pk_test_your_test_public_key_here';
+const PAYSTACK_PUBLIC_KEY = 'pk_test_CcijrCfZBuqDzBWp3qSrBEZCqBUfQVz4CWGHWF91iaEw';
 const PAYSTACK_SCRIPT_URL = 'https://js.paystack.co/v1/inline.js';
 
 // Test card details for local/dev testing (any expiry, any CVV, PIN 3310)

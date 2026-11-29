@@ -108,7 +108,12 @@ input, select, textarea { font-family: inherit; font-size: inherit; }
   box-shadow: 0 2px 0 0 rgba(15, 32, 51, 0.15), 0 4px 12px -4px rgba(15, 32, 51, 0.2);
 }
 .cart-btn svg {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
   flex-shrink: 0;
+  transform: none;
+  display: block;
   color: var(--white);
 }
 .cart-btn .arrow {
