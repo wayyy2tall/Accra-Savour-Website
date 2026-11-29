@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Accra Savour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="index.html" class="logo">Accra<span style="background:var(--terracotta);color:#fff;padding:0.15rem 0.45rem;border-radius:3px;font-weight:700">Savour</span></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="#" data-open-modal>Reserve a Table</a>
+        <div class="nav-auth"><a href="signup.html" class="nav-link">Sign Up</a></div>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          <span class="cart-label">CART <span class="cart-badge">0</span></span>
+          <span class="arrow">→</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu"><div class="line"></div></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="container">
+      <div class="auth-card" id="auth-card">
+        <!-- Header banner with brand accents -->
+        <div class="auth-banner">
+          <div class="accent-strip accent-terracotta"></div>
+          <div class="accent-strip accent-gold"></div>
+          <div class="accent-strip accent-sage"></div>
+          <div class="auth-banner-content">
+            <h1>Accra Savour</h1>
+            <p class="auth-tagline">Authentic Ghanaian flavours, served with warmth</p>
+          </div>
+        </div>
+
+        <!-- Form container overlapping the banner -->
+        <div class="auth-form-container">
+          <!-- Tabs: Sign Up / Log In -->
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button role="tab" class="auth-tab active" data-mode="signup" aria-selected="true" id="tab-signup">Sign Up</button>
+            <button role="tab" class="auth-tab" data-mode="login" aria-selected="false" id="tab-login">Log In</button>
+          </div>
+
+          <!-- Sign Up Form -->
+          <form class="auth-form" id="signup-form" novalidate>
+            <div class="form-group">
+              <label for="signup-firstname">First Name</label>
+              <input type="text" id="signup-firstname" name="firstName" required placeholder="Ama" autocomplete="given-name">
+              <span class="error-msg" id="signup-firstname-error">Please enter your first name</span>
+            </div>
+            <div class="form-group">
+              <label for="signup-lastname">Last Name</label>
+              <input type="text" id="signup-lastname" name="lastName" required placeholder="Mensah" autocomplete="family-name">
+              <span class="error-msg" id="signup-lastname-error">Please enter your last name</span>
+            </div>
+            <div class="form-group">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" name="email" required placeholder="ama@example.com" autocomplete="email">
+              <span class="error-msg" id="signup-email-error">Please enter a valid email address</span>
+            </div>
+            <div class="form-group">
+              <label for="signup-phone">Phone Number</label>
+              <input type="tel" id="signup-phone" name="phone" required placeholder="+233 50 123 4567" autocomplete="tel">
+              <span class="error-msg" id="signup-phone-error">Please enter your phone number</span>
+            </div>
+            <div class="form-group password-field">
+              <label for="signup-password">Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="signup-password" name="password" required placeholder="Create a password" minlength="6" autocomplete="new-password">
+                <button type="button" class="password-toggle" aria-label="Show password" data-target="signup-password">
+                  <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+              </div>
+              <span class="error-msg" id="signup-password-error">Password must be at least 6 characters</span>
+            </div>
+            <div class="form-group password-field">
+              <label for="signup-confirm">Confirm Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="signup-confirm" name="confirmPassword" required placeholder="Confirm your password" autocomplete="new-password">
+                <button type="button" class="password-toggle" aria-label="Show password" data-target="signup-confirm">
+                  <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+              </div>
+              <span class="error-msg" id="signup-confirm-error">Passwords do not match</span>
+            </div>
+
+            <div class="form-group terms-checkbox">
+              <input type="checkbox" id="signup-terms" name="terms" required>
+              <label for="signup-terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+              <span class="error-msg">You must accept the terms to continue</span>
+            </div>
+
+            <button type="submit" class="btn btn--dark btn--full auth-submit" id="signup-submit">
+              <span class="btn-text">Create Account</span>
+              <span class="btn-loader loader" style="display:none"><span></span></span>
+            </button>
+          </form>
+
+          <!-- Log In Form -->
+          <form class="auth-form hidden" id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" name="email" required placeholder="ama@example.com" autocomplete="email">
+              <span class="error-msg" id="login-email-error">Please enter your email address</span>
+            </div>
+            <div class="form-group password-field">
+              <label for="login-password">Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="login-password" name="password" required placeholder="Enter your password" autocomplete="current-password">
+                <button type="button" class="password-toggle" aria-label="Show password" data-target="login-password">
+                  <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+              </div>
+              <span class="error-msg" id="login-password-error">Invalid email or password</span>
+            </div>
+
+            <div class="form-group">
+              <label class="remember-label">
+                <input type="checkbox" name="remember" id="login-remember">
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="forgot-link" style="float:right;font-size:0.85rem">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn--dark btn--full auth-submit" id="login-submit">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-loader loader" style="display:none"><span></span></span>
+            </button>
+          </form>
+
+          <!-- Google Sign In Button -->
+          <div class="divider"><span>or continue with</span></div>
+          <button type="button" class="btn btn--google btn--full" id="google-signin">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <!-- Legal caption -->
+          <p class="auth-legal">By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. We'll never share your data.</p>
+
+          <!-- Switch mode link -->
+          <p class="auth-switch">
+            <span id="switch-text">Already have an account?</span>
+            <button type="button" class="auth-switch-btn" id="switch-mode">Log In</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Accra<span style="background:var(--terracotta);color:#fff;padding:0.15rem 0.45rem;border-radius:3px;font-weight:700">Savour</span></a>
+          <p>Authentic Ghanaian cuisine delivered hot to your doorstep in Accra and beyond.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="#" data-open-modal>Reserve a Table</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>East Legon, Accra, Ghana</li>
+            <li>Victoria</li>
+            <li>0242924665</li>
+            <li>Victoria8@gmail.com</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li>Mon – Thu: 11:00 AM – 10:00 PM</li>
+            <li>Fri – Sat: 11:00 AM – 11:00 PM</li>
+            <li>Sunday: 12:00 PM – 9:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Accra Savour. Built for Information Systems class project.</p>
+        <p style="font-size:0.75rem;opacity:0.5">Paystack integration in test mode — for testing only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reservation modal -->
+  <div class="modal-overlay" id="reservation-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Reserve a Table</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="reservation-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="res-name" required placeholder="Ama Mensah">
+            <span class="error-msg">Please enter your name</span>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="res-phone" required placeholder="+233 50 123 4567">
+            <span class="error-msg">Please enter your phone number</span>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="res-email" placeholder="ama@example.com">
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="res-date" required>
+            <span class="error-msg">Please select a date</span>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" name="res-time" required>
+            <span class="error-msg">Please select a time</span>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select name="res-guests" required>
+              <option value="">Select guests</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+            </select>
+            <span class="error-msg">Please select number of guests</span>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn--primary btn--full" form="reservation-form">Reserve Table</button>
+      </div>
+      <div class="reservation-success" id="reservation-success">
+        <div class="check">✓</div>
+        <h3>Reservation Confirmed</h3>
+        <p>We've received your booking. We'll confirm via SMS shortly.</p>
+        <button class="btn btn--outline btn--full" id="modal-close-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -19,6 +19,10 @@ const TEST_CARD_PIN = '3310';
 const STORAGE_KEY_CART = 'accrasavour_cart';
 const STORAGE_KEY_ORDER = 'accrasavour_last_order';
 
+// Authentication storage keys
+const STORAGE_KEY_USERS = 'accraSavourUsers';
+const STORAGE_KEY_CURRENT_USER = 'accraSavourCurrentUser';
+
 // Flat delivery fee (₵) — free delivery in Accra for this project.
 const DELIVERY_FEE = 0;
 
@@ -1003,6 +1007,7 @@ function initApp() {
   renderCartSidebarTotal();
   initMobileMenu();
   initReservationModal();
+  updateAuthNav(); // Initialize auth nav on all pages
 
   const path = window.location.pathname.split('/').pop() || 'index.html';
   if (path === 'index.html' || path === '') {
@@ -1014,8 +1019,11 @@ function initApp() {
     renderCart();
   } else if (path === 'checkout.html') {
     initCheckout();
+    initCheckoutAuth(); // Prefill user data if logged in
   } else if (path === 'confirmation.html') {
     renderConfirmation();
+  } else if (path === 'signup.html') {
+    initAuthPage(); // Initialize signup/login forms
   }
 }
 
@@ -1024,3 +1032,389 @@ if (document.readyState === 'loading') {
 } else {
   initApp();
 }
+
+/* ---------- Authentication ---------- */
+
+// Get all registered users
+function getUsers() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || [];
+}
+
+// Save users array
+function saveUsers(users) {
+  localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+}
+
+// Get current logged-in user
+function getCurrentUser() {
+  const userJson = localStorage.getItem(STORAGE_KEY_CURRENT_USER);
+  if (!userJson) return null;
+  try {
+    return JSON.parse(userJson);
+  } catch {
+    return null;
+  }
+}
+
+// Set current user (login)
+function setCurrentUser(user) {
+  if (user) {
+    // Store minimal user info (no password)
+    const { password, ...safeUser } = user;
+    localStorage.setItem(STORAGE_KEY_CURRENT_USER, JSON.stringify(safeUser));
+  } else {
+    localStorage.removeItem(STORAGE_KEY_CURRENT_USER);
+  }
+}
+
+// Register a new user
+function registerUser(userData) {
+  const users = getUsers();
+
+  // Check for duplicate email
+  if (users.some(u => u.email.toLowerCase() === userData.email.toLowerCase())) {
+    throw new Error('An account with this email already exists');
+  }
+
+  // Create new user
+  const newUser = {
+    id: Date.now().toString(),
+    firstName: userData.firstName.trim(),
+    lastName: userData.lastName.trim(),
+    email: userData.email.toLowerCase().trim(),
+    phone: userData.phone.trim(),
+    password: userData.password, // In production, this should be hashed
+    createdAt: new Date().toISOString()
+  };
+
+  users.push(newUser);
+  saveUsers(users);
+
+  // Auto-login after registration
+  setCurrentUser(newUser);
+  updateAuthNav();
+
+  return newUser;
+}
+
+// Login user
+function loginUser(email, password) {
+  const users = getUsers();
+  const user = users.find(u => u.email === email.toLowerCase().trim() && u.password === password);
+
+  if (!user) {
+    throw new Error('Invalid email or password');
+  }
+
+  setCurrentUser(user);
+  updateAuthNav();
+
+  return user;
+}
+
+// Logout user
+function logoutUser() {
+  localStorage.removeItem(STORAGE_KEY_CURRENT_USER);
+  updateAuthNav();
+}
+
+// Update navigation to show auth state
+function updateAuthNav() {
+  const nav = document.getElementById('main-nav');
+  if (!nav) return;
+
+  const user = getCurrentUser();
+
+  // Remove existing auth elements
+  const existingAuth = nav.querySelector('.nav-auth');
+  if (existingAuth) existingAuth.remove();
+  const existingUser = nav.querySelector('.nav-user');
+  if (existingUser) existingUser.remove();
+
+  if (user) {
+    // Show logged-in state
+    const userNav = document.createElement('div');
+    userNav.className = 'nav-user';
+    userNav.innerHTML = `
+      <span class="user-name">Hi, ${user.firstName}</span>
+      <button type="button" class="btn-logout" id="logout-btn">Log Out</button>
+    `;
+    nav.appendChild(userNav);
+
+    // Add logout handler
+    const logoutBtn = userNav.querySelector('#logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        logoutUser();
+        // If on signup page, update forms
+        if (window.location.pathname.includes('signup.html')) {
+          updateAuthForms();
+        }
+        // If on checkout page, clear prefill
+        if (window.location.pathname.includes('checkout.html')) {
+          clearCheckoutPrefill();
+        }
+      });
+    }
+  } else {
+    // Show Sign Up link
+    const authNav = document.createElement('div');
+    authNav.className = 'nav-auth';
+    authNav.innerHTML = `
+      <a href="signup.html" class="nav-link">Sign Up</a>
+    `;
+    nav.appendChild(authNav);
+  }
+}
+
+// Update auth forms on signup page based on login state
+function updateAuthForms() {
+  const user = getCurrentUser();
+  const signupForm = document.getElementById('signup-form');
+  const loginForm = document.getElementById('login-form');
+  const switchText = document.getElementById('switch-text');
+  const switchBtn = document.getElementById('switch-mode');
+  const tabs = document.querySelectorAll('.auth-tab');
+
+  if (user) {
+    // User is logged in - redirect or show message
+    if (window.location.pathname.includes('signup.html')) {
+      window.location.href = 'index.html';
+    }
+  }
+}
+
+// Prefill checkout form with logged-in user data
+function prefillCheckoutFields() {
+  const user = getCurrentUser();
+  if (!user) return;
+
+  const nameInput = document.querySelector('input[name="customer-name"]');
+  const emailInput = document.querySelector('input[name="customer-email"]');
+  const phoneInput = document.querySelector('input[name="customer-phone"]');
+
+  if (nameInput) nameInput.value = `${user.firstName} ${user.lastName}`;
+  if (emailInput) emailInput.value = user.email;
+  if (phoneInput) phoneInput.value = user.phone;
+}
+
+// Clear checkout prefill (on logout)
+function clearCheckoutPrefill() {
+  const nameInput = document.querySelector('input[name="customer-name"]');
+  const emailInput = document.querySelector('input[name="customer-email"]');
+  const phoneInput = document.querySelector('input[name="customer-phone"]');
+
+  if (nameInput) nameInput.value = '';
+  if (emailInput) emailInput.value = '';
+  if (phoneInput) phoneInput.value = '';
+}
+
+// Initialize auth on signup page
+function initAuthPage() {
+  const signupForm = document.getElementById('signup-form');
+  const loginForm = document.getElementById('login-form');
+  const tabSignup = document.getElementById('tab-signup');
+  const tabLogin = document.getElementById('tab-login');
+  const switchBtn = document.getElementById('switch-mode');
+  const passwordToggles = document.querySelectorAll('.password-toggle');
+  const googleBtn = document.getElementById('google-signin');
+
+  if (!signupForm || !loginForm) return; // Not on signup page
+
+  // Check if already logged in
+  const user = getCurrentUser();
+  if (user) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  // Tab switching
+  function showTab(mode) {
+    if (mode === 'signup') {
+      signupForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+      tabSignup.classList.add('active');
+      tabSignup.setAttribute('aria-selected', 'true');
+      tabLogin.classList.remove('active');
+      tabLogin.setAttribute('aria-selected', 'false');
+      if (switchText) switchText.textContent = 'Already have an account?';
+      if (switchBtn) switchBtn.textContent = 'Log In';
+    } else {
+      loginForm.classList.remove('hidden');
+      signupForm.classList.add('hidden');
+      tabLogin.classList.add('active');
+      tabLogin.setAttribute('aria-selected', 'true');
+      tabSignup.classList.remove('active');
+      tabSignup.setAttribute('aria-selected', 'false');
+      if (switchText) switchText.textContent = "Don't have an account?";
+      if (switchBtn) switchBtn.textContent = 'Sign Up';
+    }
+    clearErrors();
+  }
+
+  tabSignup?.addEventListener('click', () => showTab('signup'));
+  tabLogin?.addEventListener('click', () => showTab('login'));
+  switchBtn?.addEventListener('click', () => {
+    const isSignup = !signupForm.classList.contains('hidden');
+    showTab(isSignup ? 'login' : 'signup');
+  });
+
+  // Password toggle
+  passwordToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const targetId = toggle.dataset.target;
+      const input = document.getElementById(targetId);
+      if (!input) return;
+
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      toggle.setAttribute('aria-expanded', isPassword);
+      toggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+  });
+
+  // Google sign-in (placeholder)
+  googleBtn?.addEventListener('click', () => {
+    showToast('Google Sign-In would be implemented with Firebase Auth or similar', 'info');
+  });
+
+  // Sign up form submission
+  signupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const formData = new FormData(signupForm);
+    const data = {
+      firstName: formData.get('firstName'),
+      lastName: formData.get('lastName'),
+      email: formData.get('email'),
+      phone: formData.get('phone'),
+      password: formData.get('password'),
+      confirmPassword: formData.get('confirmPassword')
+    };
+
+    // Validation
+    let valid = true;
+
+    if (!data.firstName.trim()) {
+      showError('signup-firstname', 'Please enter your first name');
+      valid = false;
+    }
+    if (!data.lastName.trim()) {
+      showError('signup-lastname', 'Please enter your last name');
+      valid = false;
+    }
+    if (!data.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      showError('signup-email', 'Please enter a valid email address');
+      valid = false;
+    }
+    if (!data.phone.trim()) {
+      showError('signup-phone', 'Please enter your phone number');
+      valid = false;
+    }
+    if (data.password.length < 6) {
+      showError('signup-password', 'Password must be at least 6 characters');
+      valid = false;
+    }
+    if (data.password !== data.confirmPassword) {
+      showError('signup-confirm', 'Passwords do not match');
+      valid = false;
+    }
+    const termsCheckbox = signupForm.querySelector('input[name="terms"]');
+    if (!termsCheckbox?.checked) {
+      showError('signup-terms', 'You must accept the terms to continue');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const submitBtn = document.getElementById('signup-submit');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoader = submitBtn.querySelector('.btn-loader');
+
+    setLoading(submitBtn, btnText, btnLoader, true);
+
+    try {
+      // Small delay for UX
+      await new Promise(r => setTimeout(r, 500));
+      registerUser(data);
+      showToast('Account created successfully! Welcome to Accra Savour.', 'success');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
+    } catch (err) {
+      showError('signup-email', err.message);
+    } finally {
+      setLoading(submitBtn, btnText, btnLoader, false);
+    }
+  });
+
+  // Login form submission
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const formData = new FormData(loginForm);
+    const email = formData.get('email');
+    const password = formData.get('password');
+    const remember = formData.get('remember');
+
+    // Validation
+    let valid = true;
+
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('login-email', 'Please enter a valid email address');
+      valid = false;
+    }
+    if (!password) {
+      showError('login-password', 'Invalid email or password');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const submitBtn = document.getElementById('login-submit');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoader = submitBtn.querySelector('.btn-loader');
+
+    setLoading(submitBtn, btnText, btnLoader, true);
+
+    try {
+      await new Promise(r => setTimeout(r, 500));
+      loginUser(email, password);
+      showToast(`Welcome back, ${getCurrentUser().firstName}!`, 'success');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 800);
+    } catch (err) {
+      showError('login-password', err.message);
+    } finally {
+      setLoading(submitBtn, btnText, btnLoader, false);
+    }
+  });
+
+  // Helper functions
+  function showError(fieldId, message) {
+    const input = document.getElementById(fieldId);
+    const errorEl = document.getElementById(fieldId + '-error');
+    if (input) input.classList.add('error');
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.classList.add('visible');
+    }
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.auth-form input.error').forEach(el => el.classList.remove('error'));
+    document.querySelectorAll('.auth-form .error-msg.visible').forEach(el => el.classList.remove('visible'));
+  }
+}
+
+// Initialize checkout prefill
+function initCheckoutAuth() {
+  if (!window.location.pathname.includes('checkout.html')) return;
+  prefillCheckoutFields();
+}
+
+// Re-export updateAuthNav for use in initApp
+// (already defined above)
