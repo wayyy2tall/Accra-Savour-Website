@@ -509,17 +509,9 @@ function initCheckout() {
 
     const method = order.paymentMethod;
     if (method === 'card') {
-      if (IS_TEST_KEY) {
-        showToast('Test mode: use card ' + TEST_CARD_NUMBER + ' | any expiry | CVV any | PIN ' + TEST_CARD_PIN, 'informational');
-        order.paymentStatus = 'cod';
-        saveLastOrder(order);
-        clearCart();
-        window.location.href = `confirmation.html?order=${order.id}`;
-      } else {
-        // Initialize Paystack popup and open it — do NOT finalize/clear order here
-        // The callback will handle finalizing the order upon successful payment
-        initPaystackAndOpen(order);
-      }
+      // Initialize Paystack popup and open it — do NOT finalize/clear order here
+      // The callback will handle finalizing the order upon successful payment
+      initPaystackAndOpen(order);
     } else {
       order.paymentStatus = 'cod';
       saveLastOrder(order);
@@ -695,14 +687,14 @@ function renderConfirmation() {
 
 /* ---------- Download Receipt (PDF via jsPDF) ---------- */
 function downloadReceipt(order) {
-  // Check if jsPDF is available
-  if (typeof window.jspdf === 'undefined' && typeof window.jsPDF === 'undefined') {
+  // Check if jsPDF is available (UMD build exposes window.jspdf.jsPDF or window.jsPDF)
+  const jsPDFCtor = window.jspdf?.jsPDF || window.jsPDF;
+  if (!jsPDFCtor) {
     showToast('PDF library not loaded. Please refresh and try again.', 'error');
     return;
   }
 
-  const { jsPDF } = window.jspdf || { jsPDF: window.jsPDF };
-  const doc = new jsPDF();
+  const doc = new jsPDFCtor();
 
   const date = new Date(order.date).toLocaleString('en-GH', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
