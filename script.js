@@ -516,7 +516,9 @@ function initCheckout() {
         clearCart();
         window.location.href = `confirmation.html?order=${order.id}`;
       } else {
-        await payWithPaystack(order);
+        // Initialize Paystack popup and open it — do NOT finalize/clear order here
+        // The callback will handle finalizing the order upon successful payment
+        initPaystackAndOpen(order);
       }
     } else {
       order.paymentStatus = 'cod';
@@ -526,36 +528,22 @@ function initCheckout() {
     }
   });
 }
-async function payWithPaystack(order) {
+// Initialize Paystack popup and open it — does NOT immediately finalize/clear the order
+// The callback handles finalizing the order upon successful payment
+function initPaystackAndOpen(order) {
   const placeOrderBtn = document.getElementById('place-order-btn');
   const btnText = placeOrderBtn.querySelector('.btn-text');
   const btnLoader = placeOrderBtn.querySelector('.btn-loader');
   setLoading(placeOrderBtn, btnText, btnLoader, true);
 
-  return new Promise((resolve) => {
-    const scriptExists = document.querySelector('script[src="https://js.paystack.co/v1/inline.js"]');
-    if (!scriptExists) {
-      const s = document.createElement('script');
-      s.src = PAYSTACK_SCRIPT_URL;
-      s.onload = () => openPaystack(order, placeOrderBtn, btnText, btnLoader, resolve);
-      s.onerror = () => {
-        showToast('Payment library failed to load', 'error');
-        setLoading(placeOrderBtn, btnText, btnLoader, false);
-        resolve();
-      };
-      document.head.appendChild(s);
-    } else {
-      openPaystack(order, placeOrderBtn, btnText, btnLoader, resolve);
-    }
-  });
-}
+  const ref = 'AS-' + Date.now(); // unique reference for this payment attempt
 
-function openPaystack(order, placeOrderBtn, btnText, btnLoader, resolve) {
   const handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
     email: order.customer.email,
     amount: Math.round(order.total * 100),
-    ref: order.id,
+    currency: 'GHS',
+    ref: ref,
     metadata: {
       custom_fields: [
         { display_name: 'Order Number', variable_name: 'order_number', value: order.id },
@@ -566,28 +554,24 @@ function openPaystack(order, placeOrderBtn, btnText, btnLoader, resolve) {
       ]
     },
     callback: function (response) {
-      handlePaymentResult(order, response.reference, 'paid', placeOrderBtn, btnText, btnLoader);
-      resolve();
+      // Payment successful - finalize order and show receipt
+      order.paymentReference = response.reference;
+      order.paymentStatus = 'paid';
+      saveLastOrder(order);
+      clearCart();
+      setLoading(placeOrderBtn, btnText, btnLoader, false);
+      showToast('Payment successful! Placing your order…', 'success');
+      setTimeout(() => {
+        window.location.href = `confirmation.html?order=${order.id}`;
+      }, 800);
     },
     onClose: function () {
+      // Payment cancelled - keep checkout open and re-enable submit button
       showToast('Payment was cancelled', 'error');
       setLoading(placeOrderBtn, btnText, btnLoader, false);
-      resolve();
     }
   });
   handler.openIframe();
-}
-
-function handlePaymentResult(order, reference, status, btn, btnText, btnLoader) {
-  order.paymentReference = reference;
-  order.paymentStatus = status;
-  saveLastOrder(order);
-  clearCart();
-  setLoading(btn, btnText, btnLoader, false);
-  showToast('Payment successful! Placing your order…', 'success');
-  setTimeout(() => {
-    window.location.href = `confirmation.html?order=${order.id}`;
-  }, 800);
 }
 
 function setLoading(btn, textEl, loaderEl, loading) {
@@ -709,8 +693,17 @@ function renderConfirmation() {
   `).join('');
 }
 
-/* ---------- Download Receipt ---------- */
-function generateReceiptText(order) {
+/* ---------- Download Receipt (PDF via jsPDF) ---------- */
+function downloadReceipt(order) {
+  // Check if jsPDF is available
+  if (typeof window.jspdf === 'undefined' && typeof window.jsPDF === 'undefined') {
+    showToast('PDF library not loaded. Please refresh and try again.', 'error');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf || { jsPDF: window.jsPDF };
+  const doc = new jsPDF();
+
   const date = new Date(order.date).toLocaleString('en-GH', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
     hour: '2-digit', minute: '2-digit'
@@ -718,51 +711,190 @@ function generateReceiptText(order) {
   const orderTypeLabel = order.orderType === 'delivery' ? 'Delivery' : 'Pickup';
   const paymentLabel = order.paymentStatus === 'paid' ? 'Card / Mobile Money (Paystack)' : 'Cash on Delivery';
 
-  let receipt = '';
-  receipt += '==========================================\n';
-  receipt += '            ACCRA SAVOUR - RECEIPT\n';
-  receipt += '==========================================\n\n';
-  receipt += 'East Legon, Accra, Ghana\n';
-  receipt += 'Victoria\n';
-  receipt += '0242924665\n\n';
-  receipt += '------------------------------------------\n';
-  receipt += `Order ID: ${order.id}\n`;
-  receipt += `Date/Time: ${date}\n`;
-  receipt += `Order Type: ${orderTypeLabel}\n`;
-  receipt += `Payment Method: ${paymentLabel}\n`;
-  receipt += '------------------------------------------\n\n';
-  receipt += 'ITEMS ORDERED:\n';
-  receipt += '------------------------------------------\n';
+  // Colors
+  const charcoal = '#1C1B19';
+  const terracotta = '#B85042';
+  const muted = '#6E695F';
+  const cream = '#F7F4EF';
 
+  let y = 20;
+  const left = 20;
+  const right = 190;
+  const pageWidth = 210;
+
+  // Header background
+  doc.setFillColor(terracotta);
+  doc.rect(0, 0, pageWidth, 35, 'F');
+
+  // Logo / Title
+  doc.setTextColor('#FFFFFF');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.text('ACCRA SAVOUR', pageWidth / 2, 15, { align: 'center' });
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.text('RECEIPT', pageWidth / 2, 25, { align: 'center' });
+
+  // Restaurant info
+  y = 45;
+  doc.setTextColor(charcoal);
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Accra Savour', left, y);
+  y += 6;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(muted);
+  doc.text('East Legon, Accra, Ghana', left, y);
+  y += 5;
+  doc.text('Victoria', left, y);
+  y += 5;
+  doc.text('0242924665', left, y);
+  y += 5;
+  doc.text('eric.asomani@accrasavour.com', left, y);
+
+  // Separator
+  y += 8;
+  doc.setDrawColor(terracotta);
+  doc.setLineWidth(0.5);
+  doc.line(left, y, right, y);
+
+  // Order details
+  y += 8;
+  doc.setTextColor(charcoal);
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'bold');
+  doc.text('ORDER DETAILS', left, y);
+  y += 6;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(muted);
+  doc.text('Order ID:', left, y);
+  doc.setTextColor(charcoal);
+  doc.setFont('helvetica', 'bold');
+  doc.text(order.id, left + 25, y);
+  y += 5;
+  doc.setTextColor(muted);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Date/Time:', left, y);
+  doc.setTextColor(charcoal);
+  doc.setFont('helvetica', 'normal');
+  doc.text(date, left + 25, y);
+  y += 5;
+  doc.setTextColor(muted);
+  doc.text('Order Type:', left, y);
+  doc.setTextColor(charcoal);
+  doc.text(orderTypeLabel, left + 25, y);
+  y += 5;
+  doc.setTextColor(muted);
+  doc.text('Payment:', left, y);
+  doc.setTextColor(charcoal);
+  doc.text(paymentLabel, left + 25, y);
+  if (order.paymentReference) {
+    y += 5;
+    doc.setTextColor(muted);
+    doc.text('Reference:', left, y);
+    doc.setTextColor(charcoal);
+    doc.setFontSize(8);
+    doc.text(order.paymentReference, left + 25, y);
+    doc.setFontSize(9);
+  }
+
+  // Separator
+  y += 8;
+  doc.setDrawColor('#D9D4C7');
+  doc.line(left, y, right, y);
+
+  // Items header
+  y += 6;
+  doc.setTextColor(charcoal);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text('ITEMS ORDERED', left, y);
+  y += 6;
+
+  // Column headers
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(muted);
+  doc.text('ITEM', left, y);
+  doc.text('QTY', left + 110, y);
+  doc.text('PRICE', left + 130, y);
+  doc.text('TOTAL', right - 10, y, { align: 'right' });
+
+  y += 4;
+  doc.setDrawColor('#D9D4C7');
+  doc.line(left, y, right, y);
+
+  // Items
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(charcoal);
   order.items.forEach(item => {
+    y += 5;
     const itemTotal = item.price * item.qty;
-    receipt += `${item.name}\n`;
-    receipt += `  ${formatPrice(item.price)} x ${item.qty} = ${formatPrice(itemTotal)}\n`;
+    doc.setFontSize(8);
+    doc.text(item.name, left, y);
+    doc.setTextColor(muted);
+    doc.text(`x${item.qty}`, left + 110, y);
+    doc.text(formatPrice(item.price), left + 130, y);
+    doc.setTextColor(charcoal);
+    doc.setFont('helvetica', 'bold');
+    doc.text(formatPrice(itemTotal), right - 10, y, { align: 'right' });
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(charcoal);
   });
 
-  receipt += '\n';
-  receipt += '------------------------------------------\n';
-  receipt += `Delivery Fee: ${getDeliveryFee() === 0 ? 'Free' : formatPrice(getDeliveryFee())}\n`;
-  receipt += `TOTAL: ${formatPrice(order.total)}\n`;
-  receipt += '==========================================\n';
-  receipt += 'Thank you for choosing Accra Savour!\n';
-  receipt += '==========================================\n';
+  // Separator before totals
+  y += 6;
+  doc.setDrawColor('#D9D4C7');
+  doc.line(left, y, right, y);
 
-  return receipt;
-}
+  // Totals
+  y += 6;
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(muted);
+  doc.text('Subtotal:', left, y);
+  doc.setTextColor(charcoal);
+  doc.setFont('helvetica', 'bold');
+  doc.text(formatPrice(order.subtotal), right - 10, y, { align: 'right' });
 
-function downloadReceipt(order) {
-  const receiptText = generateReceiptText(order);
-  const blob = new Blob([receiptText], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `AccraSavour_Receipt_${order.id}.txt`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  showToast('Receipt downloaded successfully', 'success');
+  y += 6;
+  doc.setTextColor(muted);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Delivery Fee:', left, y);
+  doc.setTextColor(charcoal);
+  doc.setFont('helvetica', 'bold');
+  doc.text(getDeliveryFee() === 0 ? 'Free' : formatPrice(getDeliveryFee()), right - 10, y, { align: 'right' });
+
+  y += 4;
+  doc.setDrawColor(terracotta);
+  doc.setLineWidth(0.5);
+  doc.line(left + 80, y, right, y);
+
+  y += 6;
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(charcoal);
+  doc.text('TOTAL:', left, y);
+  doc.setTextColor(terracotta);
+  doc.text(formatPrice(order.total), right - 10, y, { align: 'right' });
+
+  // Footer
+  y += 15;
+  doc.setDrawColor(terracotta);
+  doc.setLineWidth(0.5);
+  doc.line(left, y, right, y);
+  y += 8;
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(terracotta);
+  doc.text('Thank you for choosing Accra Savour!', pageWidth / 2, y, { align: 'center' });
+
+  // Save the PDF
+  const filename = `Accra-Savour-Receipt-${order.id}.pdf`;
+  doc.save(filename);
+  showToast('PDF receipt downloaded successfully', 'success');
 }
 
 const downloadBtn = document.getElementById('download-receipt-btn');
