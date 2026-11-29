@@ -743,7 +743,7 @@ function downloadReceipt(order) {
   y += 5;
   doc.text('0242924665', left, y);
   y += 5;
-  doc.text('eric.asomani@accrasavour.com', left, y);
+  doc.text('Victoria8@gmail.com', left, y);
 
   // Separator
   y += 8;
